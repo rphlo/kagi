@@ -31,6 +31,8 @@ Kagi is a relatively young project and has not yet been fully battle-tested.
 Its use in a high-impact environment should be accompanied by a thorough
 understanding of how it works before relying on it.
 
+`Full documentation is hosted on Read the Docs`_. 
+
 Installation
 ------------
 
@@ -53,7 +55,7 @@ following steps (creating and activating a virtual environment first is optional
 
 First, install Poetry_::
 
-    curl -sSL https://raw.githubusercontent.com/python-poetry/poetry/master/install-poetry.py | python -
+    curl -sSL https://install.python-poetry.org/ | python -
 
 Clone the Kagi source code and switch to its directory::
 
@@ -109,3 +111,4 @@ which served as useful initial scaffolding for this project.
 
 
 .. _Poetry: https://python-poetry.org/docs/#installation
+.. _Full documentation is hosted on Read the Docs: https://kagi.readthedocs.io
