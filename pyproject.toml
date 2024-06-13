@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "kagi"
-version = "0.4.0"
+version = "0.4.0.a"
 description = "Django app for WebAuthn and TOTP-based multi-factor authentication"
 authors = [
     "Justin Mayer <entroP@gmail.com>",
