@@ -92,7 +92,6 @@ def get_credential_options(user, *, challenge, rp_name, rp_id):
     """
     _authenticator_selection = AuthenticatorSelectionCriteria()
     _authenticator_selection.user_verification = UserVerificationRequirement.DISCOURAGED
-    _authenticator_selection.resident_key = ResidentKeyRequirement.DISCOURAGED
     options = pywebauthn.generate_registration_options(
         rp_id=rp_id,
         rp_name=rp_name,
