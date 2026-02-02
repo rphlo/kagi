@@ -86,14 +86,14 @@ class AddTOTPDeviceView(OriginMixin, FormView):
 
     def form_valid(self, form):
         device = TOTPDevice(user=self.request.user, key=b32decode(self.secret))
-        if device.validate_token(form.cleaned_data["token"]):
+        if device.validate_token(form.cleaned_data["totp"]):
             del self.request.session[SESSION_TOTP_SECRET_KEY]
             device.save()
             messages.success(self.request, _("Device added."))
             return super().form_valid(form)
         else:
             assert not device.pk
-            form.add_error("token", TOTPForm.INVALID_ERROR_MESSAGE)
+            form.add_error("totp", TOTPForm.INVALID_ERROR_MESSAGE)
             return self.form_invalid(form)
 
     def form_invalid(self, form):
