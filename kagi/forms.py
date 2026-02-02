@@ -36,7 +36,11 @@ class TOTPForm(SecondFactorForm):
         min_length=6,
         max_length=6,
         label=_("Token"),
-        widget=forms.TextInput(attrs={"autocomplete": "off"}),
+        widget=forms.TextInput(attrs={
+            "autocomplete": "one-time-code",
+            "inputmode": "numeric",
+            "pattern": "\d{6}",
+        }),
     )
 
     def validate_second_factor(self):
