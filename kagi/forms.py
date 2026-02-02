@@ -32,7 +32,7 @@ class BackupCodeForm(SecondFactorForm):
 class TOTPForm(SecondFactorForm):
     INVALID_ERROR_MESSAGE = _("That token is invalid.")
 
-    token = forms.CharField(
+    totp = forms.CharField(
         min_length=6,
         max_length=6,
         label=_("Token"),
@@ -45,11 +45,11 @@ class TOTPForm(SecondFactorForm):
 
     def validate_second_factor(self):
         for device in self.user.totp_devices.all():
-            if device.validate_token(self.cleaned_data["token"]):
+            if device.validate_token(self.cleaned_data["totp"]):
                 device.last_used_at = timezone.now()
                 device.save()
                 return True
-        self.add_error("token", self.INVALID_ERROR_MESSAGE)
+        self.add_error("totp", self.INVALID_ERROR_MESSAGE)
         return False
 
 
