@@ -14,13 +14,13 @@ class SecondFactorForm(forms.Form):
 class BackupCodeForm(SecondFactorForm):
     INVALID_ERROR_MESSAGE = _("That is not a valid backup code.")
 
-    code = forms.CharField(
-        label=_("Code"), widget=forms.TextInput(attrs={"autocomplete": "off"})
+    backup_code = forms.CharField(
+        label=_("Backup Code"), widget=forms.TextInput(attrs={"autocomplete": "off"})
     )
 
     def validate_second_factor(self):
         count, _ = self.user.backup_codes.filter(
-            code=self.cleaned_data["code"]
+            code=self.cleaned_data["backup_code"]
         ).delete()
         if count == 0:
             self.add_error("code", self.INVALID_ERROR_MESSAGE)
@@ -35,7 +35,7 @@ class TOTPForm(SecondFactorForm):
     totp = forms.CharField(
         min_length=6,
         max_length=6,
-        label=_("Token"),
+        label=_("MFA Token"),
         widget=forms.TextInput(attrs={
             "autocomplete": "one-time-code",
             "inputmode": "numeric",
