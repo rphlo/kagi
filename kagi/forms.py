@@ -39,7 +39,7 @@ class TOTPForm(SecondFactorForm):
         widget=forms.TextInput(attrs={
             "autocomplete": "one-time-code",
             "inputmode": "numeric",
-            "pattern": "\d{6}",
+            "pattern": "\\d{6}",
         }),
     )
 
