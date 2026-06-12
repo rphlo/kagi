@@ -23,7 +23,7 @@ class BackupCodeForm(SecondFactorForm):
             code=self.cleaned_data["backup_code"]
         ).delete()
         if count == 0:
-            self.add_error("code", self.INVALID_ERROR_MESSAGE)
+            self.add_error("backup_code", self.INVALID_ERROR_MESSAGE)
             return False
         elif count == 1:
             return True
